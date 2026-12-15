@@ -14,36 +14,41 @@
 
 #include "d1_utils/d1_utils.hpp"
 
-namespace d1_utils {
+namespace d1_utils
+{
 
-Quaternion rollToQuaternion(double pitch) {
+Quaternion rollToQuaternion(double roll_rad)
+{
   Quaternion q;
-  q.w = std::cos(pitch / 2.0);
-  q.x = std::sin(pitch / 2.0);
+  q.w = std::cos(roll_rad / 2.0);
+  q.x = std::sin(roll_rad / 2.0);
   q.y = 0.0;
   q.z = 0.0;
   return q;
 }
 
-Quaternion pitchToQuaternion(double yaw) {
+Quaternion pitchToQuaternion(double pitch_rad)
+{
   Quaternion q;
-  q.w = std::cos(yaw / 2.0);
+  q.w = std::cos(pitch_rad / 2.0);
   q.x = 0.0;
-  q.y = std::sin(yaw / 2.0);
+  q.y = std::sin(pitch_rad / 2.0);
   q.z = 0.0;
   return q;
 }
 
-Quaternion yawToQuaternion(double roll) {
+Quaternion yawToQuaternion(double yaw_rad)
+{
   Quaternion q;
-  q.w = std::cos(roll / 2.0);
+  q.w = std::cos(yaw_rad / 2.0);
   q.x = 0.0;
   q.y = 0.0;
-  q.z = std::sin(roll / 2.0);
+  q.z = std::sin(yaw_rad / 2.0);
   return q;
 }
 
-Quaternion multiplyQuaternions(const Quaternion &q1, const Quaternion &q2) {
+Quaternion multiplyQuaternions(const Quaternion & q1, const Quaternion & q2)
+{
   Quaternion q;
   q.w = q1.w * q2.w - q1.x * q2.x - q1.y * q2.y - q1.z * q2.z;
   q.x = q1.w * q2.x + q1.x * q2.w + q1.y * q2.z - q1.z * q2.y;
@@ -52,4 +57,4 @@ Quaternion multiplyQuaternions(const Quaternion &q1, const Quaternion &q2) {
   return q;
 }
 
-} // namespace d1_utils
+}  // namespace d1_utils

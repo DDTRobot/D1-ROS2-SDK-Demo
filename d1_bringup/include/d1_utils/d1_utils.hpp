@@ -16,38 +16,32 @@
 #define D1_UTILS__D1_UTILS_HPP_
 
 #include <cmath>
-#include <fstream>
-#include <iostream>
-#include <string>
-#include <unordered_map>
 
-namespace d1_utils {
+namespace d1_utils
+{
 
-struct Quaternion {
+struct Quaternion
+{
   double w, x, y, z;
 };
 
-/// \brief  Convert roll angle to quaternion.
-/// \param  double roll value in [-1.0,1.0].
-/// \returns return a Quaternion struct.
-Quaternion rollToQuaternion(double roll);
+constexpr double DEG_TO_RAD = 3.14159265358979323846 / 180.0;
 
-/// \brief  Convert pitch angle to quaternion.
-/// \param  double pitch value in [-1.0,1.0].
-/// \returns return a Quaternion struct.
-Quaternion pitchToQuaternion(double pitch);
+/// \brief Convert angle in degrees to radians.
+constexpr double degToRad(double deg) { return deg * DEG_TO_RAD; }
 
-/// \brief  Convert yaw angle to quaternion.
-/// \param  double yaw value in [-1.0,1.0].
-/// \returns return a Quaternion struct.
-Quaternion yawToQuaternion(double yaw);
+/// \brief Convert roll angle (radians) to quaternion.
+Quaternion rollToQuaternion(double roll_rad);
 
-/// \brief  Merge q1 and q2 into one.
-/// \param  Quaternion q1.
-/// \param  Quaternion q2.
-/// \returns return a double numble.
-Quaternion multiplyQuaternions(const Quaternion &q1, const Quaternion &q2);
+/// \brief Convert pitch angle (radians) to quaternion.
+Quaternion pitchToQuaternion(double pitch_rad);
 
-} // namespace d1_utils
+/// \brief Convert yaw angle (radians) to quaternion.
+Quaternion yawToQuaternion(double yaw_rad);
 
-#endif // D1_UTILS__D1_UTILS_HPP_
+/// \brief Multiply two quaternions (q1 * q2).
+Quaternion multiplyQuaternions(const Quaternion & q1, const Quaternion & q2);
+
+}  // namespace d1_utils
+
+#endif  // D1_UTILS__D1_UTILS_HPP_

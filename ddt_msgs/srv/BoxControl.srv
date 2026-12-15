@@ -1,0 +1,11 @@
+# Query the current box lock state via topic (see ddt_msgs/msg/LockerState).
+# Control the box bottom lock (open/close only).
+# Corresponds to device_bridge::BoxControl
+
+# Requested lock command for the bottom lock
+uint8 LOCK = 1
+uint8 UNLOCK = 2
+uint8 command
+---
+bool success
+string message

@@ -12,16 +12,27 @@ find_package(rosidl_default_generators REQUIRED)
 set(MSG_FILES
         "msg/JointControlCommand.msg"
         "msg/DockStatus.msg"
+        "msg/DockExStatus.msg"
+        "msg/DockNfcStatus.msg"
         "msg/UserCommand.msg"
         "msg/CentroidState.msg"
         "msg/RigidBody.msg"
         "msg/CrsfTransferData.msg"
         "msg/DockTransferMessage.msg"
         "msg/PMSCommand.msg"
+        "msg/Emergency.msg"
+        "msg/BatteryStates.msg"
+        "msg/SystemDiagnostic.msg"
+        "msg/MotorStatus.msg"
+        "msg/MotorStatuses.msg"
+        "msg/ControllerStatus.msg"
+        "msg/LockerState.msg"
 )
 
 set(SRV_FILES
-        "srv/SendDockTransfer.srv"
+        # "srv/SendDockTransfer.srv"
+        "srv/SetBoolDevice.srv"
+        "srv/BoxControl.srv"
 )
 
 rosidl_generate_interfaces(${PROJECT_NAME}
