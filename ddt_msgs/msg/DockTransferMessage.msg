@@ -3,9 +3,10 @@
 
 std_msgs/Header header
 
-# Message type: 0=ACK, 1=COMMAND, 15=E_STOP
+# Message type: 0=ACK, 1=COMMAND, 2=SWITCH_FAILED, 15=E_STOP
 uint8 MSG_TYPE_ACK = 0
 uint8 MSG_TYPE_COMMAND = 1
+uint8 MSG_TYPE_SWITCH_FAILED = 2
 uint8 MSG_TYPE_E_STOP = 15
 uint8 type
 

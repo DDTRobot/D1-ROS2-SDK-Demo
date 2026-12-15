@@ -18,7 +18,7 @@ int main(int argc, char * argv[])
 {
   rclcpp::init(argc, argv);
 
-  auto options = rclcpp::NodeOptions().automatically_declare_parameters_from_overrides(true);
+  rclcpp::NodeOptions options;
   auto node = std::make_shared<SDKCmdNode>(options);
   auto executor = std::make_shared<rclcpp::executors::MultiThreadedExecutor>();
   executor->add_node(node);

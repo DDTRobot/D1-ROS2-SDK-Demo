@@ -1,0 +1,6 @@
+std_msgs/Header header
+uint8 EMERGENCY_EVT4CRSF = 1
+uint8 EMERGENCY_EVT4BMS = 2
+uint8 EMERGENCY_EVT4PMS = 3
+uint8 EMERGENCY_EVT4ROS = 4
+uint8 source

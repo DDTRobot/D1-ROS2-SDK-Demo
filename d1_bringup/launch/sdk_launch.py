@@ -14,21 +14,33 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-from launch_ros.actions import Node
 import os
 import sys
 
 from ament_index_python.packages import get_package_share_directory
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument
+from launch.substitutions import LaunchConfiguration
 
 sys.path.insert(0, os.path.join(get_package_share_directory('d1_bringup'), 'launch'))
-from launch_utils import *
+from launch_utils import detect_robot_namespace, return_launch_file  # noqa: E402
+
 
 def generate_launch_description():
+    robot_ns_arg = DeclareLaunchArgument(
+        'robot_ns',
+        default_value=detect_robot_namespace(),
+        description='Target robot namespace without leading slash (e.g. d13007137)',
+    )
 
-    user_command_node = return_launch_file('user_command','launch','user_command.launch.py')
-    
-    ld = LaunchDescription()
-    # # Add independent nodes to LaunchDescription
-    ld.add_action(user_command_node)
-    
-    return ld
+    user_command_node = return_launch_file(
+        'user_command',
+        'launch',
+        'user_command.launch.py',
+        launch_arguments={'robot_ns': LaunchConfiguration('robot_ns')}.items(),
+    )
+
+    return LaunchDescription([
+        robot_ns_arg,
+        user_command_node,
+    ])

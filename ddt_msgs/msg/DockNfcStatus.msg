@@ -1,0 +1,4 @@
+std_msgs/Header header
+bool is_detected_nfc_device
+string local_nfc_device_info
+string read_nfc_device_info

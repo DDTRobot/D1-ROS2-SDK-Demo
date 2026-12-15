@@ -1,4 +1,10 @@
 /**:
   user_command_node:
     ros__parameters:
-      pub_freq: 160.0
+      pub_freq: 20.0               # Hz; keep well above command_gateway teleop_timeout (2.0 s)
+      linear_velocity: 0.5         # m/s for w/s/a/d
+      angular_velocity: 0.5        # rad/s for q/e
+      vertical_velocity: 0.15      # m/s for z/c (base_height rate)
+      max_linear_velocity: 1.0     # m/s clamp
+      max_angular_velocity: 1.0    # rad/s clamp
+      pose_angle_deg: 8.0          # deg for pitch/roll pose keys
