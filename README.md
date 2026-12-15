@@ -5,7 +5,7 @@
 - 通过 `/$ROBOT_NS/command/set_sdk_mode` 开启/关闭 SDK 模式，并监听 `/$ROBOT_NS/command_gateway/sdk_mode` 与 `/$ROBOT_NS/rl_controller/fsm` 状态反馈；
 - 以 `BEST_EFFORT / VOLATILE` QoS 持续向 `/$ROBOT_NS/command/user_command`（`ddt_msgs/msg/UserCommand`）发布状态机、速度和姿态指令。
 
-详细接口文档请参阅 [D1 开发手册 — ROS 2 接口参考](https://github.com/DDTRobot/D1-Development-Manual)。
+详细接口文档请参阅 [D1 开发手册 — ROS 2 接口参考](https://d1-development-manual-cn.readthedocs.io/zh-cn/latest/pages/ROS2_Reference.html)。
 
 ---
 
